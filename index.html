@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barsharani Mantry - Senior Quality Engineer</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Minimal palette (professional) */
+      --bg: #ffffff;
+      --surface: #f6f7f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: rgba(17, 24, 39, 0.10);
+      --accent: #2563eb; /* single accent */
+      --shadow: 0 10px 30px rgba(0,0,0,0.06);
+
+      --space-xs: 0.5rem;
+      --space-sm: 0.75rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2rem;
+      --space-2xl: 3rem;
+      --space-3xl: 4rem;
+
+      --radius-sm: 0.5rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+
+      --font: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #0f1623;
+      --card: #0f1623;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: rgba(229, 231, 235, 0.10);
+      --shadow: 0 10px 30px rgba(0,0,0,0.40);
+      --accent: #60a5fa;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      transition: all 0.25s ease;
+    }
+    [data-theme="dark"] header { background: rgba(11,15,23,0.75); }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-md) 0;
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 1.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: var(--space-xl);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      opacity: 0.9;
+      position: relative;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(14px);
+      z-index: 9999;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-xl);
+    }
+    .mobile-nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.6rem;
+      font-weight: 600;
+    }
+    .mobile-nav.active { display: flex; }
+
+    /* Hero */
+    main { padding-top: 80px; }
+
+    .hero {
+      padding: var(--space-3xl) 0;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--surface) 100%);
+    }
+
+    .hero-content { text-align: center; max-width: 860px; margin: 0 auto; }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: var(--space-md);
+    }
+
+    .hero .role {
+      display: inline-block;
+      margin-top: var(--space-sm);
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .subtitle {
+      margin: var(--space-lg) auto 0;
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 1.1rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-2xl) auto 0;
+      max-width: 860px;
+    }
+
+    .stat-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-number {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+    }
+
+    .stat-label {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-top: var(--space-2xl);
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.9rem 1.3rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      border-color: transparent;
+    }
+    .btn-primary:hover { filter: brightness(0.95); transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+    /* Sections */
+    section { padding: var(--space-3xl) 0; }
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-2xl);
+      box-shadow: var(--shadow);
+    }
+
+    .muted { color: var(--muted); }
+
+    /* About */
+    .about { background: var(--surface); }
+    .about-grid { max-width: 900px; margin: 0 auto; }
+
+    .about h3 { font-size: 1.25rem; margin-bottom: var(--space-md); }
+    .about p { margin-bottom: var(--space-md); }
+    .about p:last-child { margin-bottom: 0; }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xl);
+    }
+
+    .skill-block h3 { font-size: 1.1rem; margin-bottom: var(--space-md); }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag {
+      border: 1px solid var(--border);
+      background: transparent;
+      padding: 0.45rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Highlights (Projects) */
+    .projects { background: var(--surface); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xl);
+    }
+
+    .project-card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .project-meta {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Achievements/Education */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    ul.clean {
+      margin-left: 1.2rem;
+      color: var(--muted);
+    }
+    ul.clean li { margin: 0.4rem 0; }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact-methods {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xl);
+      margin-top: var(--space-2xl);
+    }
+    .contact-method {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow);
+      transition: all 0.2s ease;
+    }
+    .contact-method:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .contact-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-sm);
+      font-size: 1.2rem;
+    }
+    .contact-method span { display: block; margin-top: 6px; color: var(--muted); font-weight: 600; }
+
+    /* Footer + Theme toggle */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: var(--space-xl) 0;
+      text-align: center;
+      color: var(--muted);
+      background: var(--bg);
+    }
+
+    .theme-toggle {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.2s ease;
+      z-index: 2000;
+    }
+    .theme-toggle:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-stats { grid-template-columns: 1fr; }
+      .skills-grid, .projects-grid, .two-col { grid-template-columns: 1fr; }
+      .contact-methods { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="container">
+      <a href="#" class="logo">Barsharani Mantry</a>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Highlights</a></li>
+        <li><a href="#extras">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#about" onclick="toggleMobileMenu()">About</a>
+      <a href="#skills" onclick="toggleMobileMenu()">Skills</a>
+      <a href="#projects" onclick="toggleMobileMenu()">Highlights</a>
+      <a href="#extras" onclick="toggleMobileMenu()">Achievements</a>
+      <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>
+            Barsharani Mantry<br />
+            <span class="role">Senior Quality Engineer • Automation • API Testing</span>
+          </h1>
+
+          <p class="subtitle">
+            Senior Quality Engineer with 4.6 years of experience in STLC methodologies,
+            experienced in manual & automation testing, defect tracking, regression testing,
+            and validating RESTful APIs. 
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-number">4.6+</span>
+              <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">200+</span>
+              <span class="stat-label">Test Cases Created</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">95%</span>
+              <span class="stat-label">Test Coverage</span>
+            </div>
+          </div>
+
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#contact">
+              <i class="fas fa-paper-plane"></i> Contact
+            </a>
+            <a class="btn btn-ghost" href="#projects">
+              <i class="fas fa-briefcase"></i> View Highlights
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <div class="container">
+        <h2 class="section-title">About</h2>
+
+        <div class="about-grid card">
+          <h3>Profile Summary</h3>
+          <p class="muted">
+            Senior Quality Engineer with 4.6 years of experience in STLC methodologies. 
+            Led testing efforts for cross-functional teams (up to 15 members), with strong communication,
+            multitasking, and deadline management skills.
+          </p>
+          <p class="muted">
+            Hands-on experience with test plan creation & execution, test case management, automation testing,
+            system testing, defect tracking & management, regression testing, and API testing.
+          </p>
+
+          <p class="muted">
+            Current Role: <strong>Senior Quality Engineer</strong> at <strong>LTIMINDTREE (Bhubaneswar, India)</strong>
+            (10/2021 – Present).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="skills">
+      <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+
+        <div class="skills-grid">
+          <div class="card skill-block">
+            <h3>Automation & Testing</h3>
+            <div class="tags">
+              <span class="tag">Selenium</span>
+              <span class="tag">WebDriver</span>
+              <span class="tag">Cucumber</span>
+              <span class="tag">BDD</span>
+              <span class="tag">TDD</span>
+              <span class="tag">TestNG</span>
+              <span class="tag">JUnit</span>
+              <span class="tag">Maven</span>
+            </div>
+          </div>
+
+          <div class="card skill-block">
+            <h3>API & CI/CD</h3>
+            <div class="tags">
+              <span class="tag">Postman</span>
+              <span class="tag">RESTful APIs</span>
+              <span class="tag">Collections</span>
+              <span class="tag">Jenkins</span>
+              <span class="tag">Charles Proxy</span>
+            </div>
+          </div>
+
+          <div class="card skill-block">
+            <h3>Tools & Process</h3>
+            <div class="tags">
+              <span class="tag">JIRA</span>
+              <span class="tag">Agile</span>
+              <span class="tag">Scrum</span>
+              <span class="tag">TestRail</span>
+              <span class="tag">Defect Tracking</span>
+              <span class="tag">Regression Testing</span>
+            </div>
+          </div>
+
+          <div class="card skill-block">
+            <h3>Languages & IDE</h3>
+            <div class="tags">
+              <span class="tag">Java</span>
+              <span class="tag">IntelliJ IDEA</span>
+              <span class="tag">Eclipse</span>
+              <span class="tag">SQL (Basics)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS (Projects) -->
+    <section id="projects" class="projects">
+      <div class="container">
+        <h2 class="section-title">Key Work Highlights</h2>
+
+        <div class="projects-grid">
+          <div class="card project-card">
+            <h3>Manual + Automation Test Coverage</h3>
+            <div class="project-meta">STLC • Test Design • System/Regression Testing</div>
+            <p class="muted">
+              Spearheaded comprehensive testing initiatives using manual and automated methods,
+              created 200+ test cases, achieved 95% test coverage, and reduced post-release issues by 50%.
+            </p>
+          </div>
+
+          <div class="card project-card">
+            <h3>BDD Automation (Cucumber)</h3>
+            <div class="project-meta">BDD • Cucumber • Faster Issue Resolution</div>
+            <p class="muted">
+              Leveraged BDD with Cucumber, contributing to a 30% decrease in post-release defects
+              and improved speed of issue resolution.
+            </p>
+          </div>
+
+          <div class="card project-card">
+            <h3>API Validation & Debugging</h3>
+            <div class="project-meta">Postman • REST APIs • Charles Proxy</div>
+            <p class="muted">
+              Validated RESTful APIs using Postman and improved request/response handling efficiency by 40%.
+              Reduced troubleshooting time by 50% using Charles Proxy analysis.
+            </p>
+          </div>
+
+          <div class="card project-card">
+            <h3>CI/CD Test Monitoring (Jenkins)</h3>
+            <div class="project-meta">Jenkins • Scheduled Runs • Build Health</div>
+            <p class="muted">
+              Conducted daily monitoring and analysis of Jenkins reports, executed automated jobs and scheduled runs,
+              ensuring timely issue identification and stable CI workflows.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS + EDUCATION -->
+    <section id="extras">
+      <div class="container">
+        <h2 class="section-title">Achievements & Education</h2>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Achievements</h3>
+            <ul class="clean">
+              <li><strong>Spot ON</strong> — Displaying exemplary teamwork.</li>
+              <li><strong>Spot ON</strong> — Displaying high value to customer.</li>
+			  <li><strong>Super Crew</strong> — displaying exemplary team spirit, taking initiative, and exceeding expectations by completing the
+development and testing before the planned end date</li>
+              <li><strong>Super Crew</strong> — Your commitment to innovation, collaboration and quality delivery has set a new standard in
+engineering excellence. The successful upgrade from AngularJS to Angular17 reflects your dedication and impact across the organization. Keep up the great work</li>
+              <li><strong>Super Crew</strong> — it was a wonderful experience to work with you all! Keep up the good
+work in your new ventures !!</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Education</h3>
+			<p class="muted">
+              <strong>BITS Pilani , Rajasthan</strong><br />
+              Mtech in Software Engineering (2021 – 2026)<br />
+              Percentage: 70.49%
+            </p>
+            <p class="muted">
+              <strong>Ravenshaw University, Cuttack, Odisha</strong><br />
+              BSc in Information Sc. & Tele Communication (2018 – 2021)<br />
+              Percentage: 70.66%
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <p class="muted" style="max-width:720px; margin:0 auto;">
+          Feel free to reach out for QA / Automation / API Testing opportunities and collaborations.
+        </p>
+
+        <div class="contact-methods">
+          <a class="contact-method" href="mailto:barsharanimantry@gmail.com">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            Email
+            <span>barsharanimantry@gmail.com</span>
+          </a>
+
+          <a class="contact-method" href="https://www.linkedin.com/in/barsharani-mantry-095b221aa/" target="_blank" rel="noreferrer">
+            <div class="contact-icon"><i class="fab fa-linkedin-in"></i></div>
+            LinkedIn
+            <span>barsharani-mantry</span>
+          </a>
+
+          <a class="contact-method" href="tel:+917682874837">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            Phone
+            <span>7682874837</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© Barsharani Mantry</p>
+    </div>
+  </footer>
+
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+    <i class="fas fa-moon"></i>
+  </button>
+
+  <script>
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const mobileNav = document.getElementById('mobileNav');
+      const icon = document.querySelector('.mobile-menu-btn i');
+
+      mobileNav.classList.toggle('active');
+      const isOpen = mobileNav.classList.contains('active');
+
+      if (isOpen) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+        document.body.style.overflow = 'hidden';
+      } else {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Theme toggle
+    function toggleTheme() {
+      const body = document.body;
+      const themeIcon = document.querySelector('.theme-toggle i');
+
+      if (body.getAttribute('data-theme') === 'dark') {
+        body.removeAttribute('data-theme');
+        themeIcon.classList.remove('fa-sun');
+        themeIcon.classList.add('fa-moon');
+      } else {
+        body.setAttribute('data-theme', 'dark');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+      }
+    }
+
+    // Active nav highlighting
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (pageYOffset >= sectionTop) current = section.getAttribute('id');
+      });
+
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('href').slice(1) === current) item.classList.add('active');
+      });
+
+      // header micro shadow on scroll
+      const header = document.querySelector('header');
+      if (window.scrollY > 10) header.style.boxShadow = '0 4px 18px rgba(0,0,0,0.06)';
+      else header.style.boxShadow = 'none';
+    });
+
+    // Initialize theme based on system preference
+    window.addEventListener('DOMContentLoaded', () => {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (prefersDark) {
+        document.body.setAttribute('data-theme', 'dark');
+        const themeIcon = document.querySelector('.theme-toggle i');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+      }
+    });
+  </script>
+</body>
+</html>
